@@ -1,0 +1,38 @@
+node_modules/
+.npm-cache/
+.expo/
+expo-env.d.ts
+dist/
+web-build/
+coverage/
+*.tsbuildinfo
+.eslintcache
+.metro-health-check*
+
+# Expo prebuild and native build artifacts
+/android/
+/ios/
+*.apk
+*.aab
+*.ipa
+
+# Local settings, credentials, and signing files
+.env*
+!.env.example
+.npmrc
+credentials.json
+google-services.json
+GoogleService-Info.plist
+*.jks
+*.keystore
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# Editor and operating system files
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
