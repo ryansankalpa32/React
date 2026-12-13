@@ -1,11 +1,12 @@
 import { useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { StyleSheet, Text } from 'react-native';
 
 import { ActionButton } from '@/components/ActionButton';
+import { ScreenPanel } from '@/components/ScreenPanel';
 import { signOut } from '@/features/auth/authSession';
+import { SampleBookButton } from '@/features/books/SampleBookButton';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
-import { colors, radius, spacing, typography } from '@/theme/tokens';
+import { colors, typography } from '@/theme/tokens';
 
 export function WelcomeScreen() {
   const auth = useAppSelector((state) => state.auth);
@@ -26,47 +27,17 @@ export function WelcomeScreen() {
   }
 
   return (
-    <SafeAreaView style={styles.screen}>
-      <ScrollView contentContainerStyle={styles.content}>
-        <View style={styles.panel}>
-          <Text accessibilityRole="header" style={styles.title}>
-            ReadList
-          </Text>
-          <Text style={styles.description}>Welcome, {auth.user.firstName} {auth.user.lastName}.</Text>
-          <Text style={styles.description}>
-            Discover books, save your favourites, and share your next read.
-          </Text>
-          {error && <Text accessibilityLiveRegion="polite" style={styles.error}>{error}</Text>}
-          <ActionButton label="Sign out" busy={auth.status === 'signingOut'} onPress={() => void handleSignOut()} />
-        </View>
-      </ScrollView>
-    </SafeAreaView>
+    <ScreenPanel title="ReadList">
+      <Text style={styles.description}>Welcome, {auth.user.firstName} {auth.user.lastName}.</Text>
+      <Text style={styles.description}>Discover books, save your favourites, and share your next read.</Text>
+      <SampleBookButton />
+      {error && <Text accessibilityLiveRegion="polite" style={styles.error}>{error}</Text>}
+      <ActionButton label="Sign out" busy={auth.status === 'signingOut'} onPress={() => void handleSignOut()} />
+    </ScreenPanel>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: {
-    flex: 1,
-    backgroundColor: colors.background,
-  },
-  content: {
-    flexGrow: 1,
-    justifyContent: 'center',
-    padding: spacing.lg,
-  },
-  panel: {
-    alignSelf: 'center',
-    width: '100%',
-    maxWidth: 480,
-    backgroundColor: colors.surface,
-    borderRadius: radius.lg,
-    padding: spacing.xl,
-    gap: spacing.sm,
-  },
-  title: {
-    ...typography.title,
-    color: colors.text,
-  },
   description: {
     ...typography.body,
     color: colors.secondaryText,

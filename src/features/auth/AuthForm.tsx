@@ -68,9 +68,11 @@ export function AuthError({ message }: { message?: string | null }) {
   ) : null;
 }
 
-export function AuthLink({ href, label, disabled }: { href: Href; label: string; disabled: boolean }) {
+type AuthLinkProps = { href: Href; label: string; disabled: boolean; dismissTo?: boolean };
+
+export function AuthLink({ href, label, disabled, dismissTo }: AuthLinkProps) {
   return (
-    <Link href={href} asChild>
+    <Link href={href} dismissTo={dismissTo} asChild>
       <Pressable accessibilityRole="link" accessibilityState={{ disabled }} disabled={disabled} style={styles.link}>
         <Text style={styles.linkLabel}>{label}</Text>
       </Pressable>

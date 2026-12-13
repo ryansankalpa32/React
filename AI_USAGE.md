@@ -18,6 +18,13 @@
 - Work assisted — building and validating the sign-in and demo registration forms, integrating DummyJSON with SecureStore-backed sessions, and guarding the welcome route.
 - Suggestions implemented — send credentials through a dedicated auth client, store a minimal profile in Redux, and offer a retry when a temporary API or storage error prevents session restoration.
 
+## Phase 4
+
+- Tool used — OpenAI Codex.
+- Work assisted — grouping authentication routes, building the bottom tabs, typing the book details route, and checking route guards and back navigation.
+- Suggestions implemented — put book details on the root stack so Back returns to the tab that opened it, and keep the existing Home URL during the navigation change.
+- Correction made during Android verification — limit the session entry to startup and retry states. This lets the protected navigator select the correct layout on sign-in and sign-out without a second navigation from the entry screen.
+
 ## Student review
 
 **Student to complete.** Record any actual corrections you make to AI-generated work, the reason for each correction, and the checks you perform. Review the split between routes and features, the TypeScript alias, and the Expo startup and verification commands so you can explain them during the demonstration.

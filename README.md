@@ -2,7 +2,7 @@
 
 ReadList is an IN3210 Mobile Applications Development assignment for student index **234181P**. Its domain is Books & Reading. The planned app uses Open Library for book discovery and DummyJSON for authentication. Its mandatory twist is sharing books through links that open the corresponding details screen.
 
-ReadList currently supports demo sign-in and registration, restores saved sessions, and shows a protected welcome screen with sign-out. The Expo Router root layout provides the Redux Toolkit store to app screens.
+ReadList supports demo sign-in and registration, restores saved sessions, and opens a protected Home tab with sign-out. Home and Favourites both link to a book details route that accepts an Open Library work ID. The sample book link exercises navigation while the catalogue and saved books are being implemented.
 
 ## Quick start
 
@@ -30,7 +30,7 @@ ReadList keeps the signed-in profile in Redux and the access and refresh tokens 
 
 ## Project structure
 
-- `app/` holds the root layout and lightweight route entry points.
+- `app/` holds the root session guard, the authentication stack, the Home and Favourites tab layout, and the dynamic book details route.
 - `src/features/` holds feature screens and will gain feature-specific logic as each phase adds it.
 - `src/services/` defines separate RTK Query services for DummyJSON and Open Library and handles common request errors.
 - `src/store/` holds the Redux store and typed hooks. Each service has its own reducer and cache in the store.

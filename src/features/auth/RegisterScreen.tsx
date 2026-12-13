@@ -21,7 +21,7 @@ export function RegisterScreen() {
     setError(null);
     try {
       await register(values);
-      router.replace({ pathname: '/login', params: { registered: 'true' } });
+      router.dismissTo({ pathname: '/login', params: { registered: 'true' } });
     } catch (failure) {
       setError(failure instanceof Error ? failure.message : 'Demo registration failed. Try again.');
     }
@@ -39,7 +39,7 @@ export function RegisterScreen() {
       <AuthField label="Demo password" name="password" control={control} editable={!isSubmitting} secureTextEntry />
       <AuthError message={error} />
       <ActionButton label="Submit demo registration" busy={isSubmitting} onPress={() => void submit()} />
-      <AuthLink href="/login" label="Back to sign in" disabled={isSubmitting} />
+      <AuthLink href="/login" label="Back to sign in" disabled={isSubmitting} dismissTo />
     </AuthForm>
   );
 }

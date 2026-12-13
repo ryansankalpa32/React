@@ -55,11 +55,20 @@ Phase 3 verification
 
 ## 4. Application navigation
 
-- [ ] Create auth and main flows, Home and Favourites bottom tabs with Feather icons, and a dynamic book route with typed ID parameters.
-- [ ] Protect routes, hide protected screens during session restoration, and check back navigation and logout.
-- [ ] Acceptance — login and registration are reachable when signed out, both tabs work when signed in, book routes accept typed IDs, and logout returns to auth.
+- [x] Create auth and main flows, Home and Favourites bottom tabs with Feather icons, and a dynamic book route with typed ID parameters.
+- [x] Protect routes, hide protected screens during session restoration, and check back navigation and logout.
+- [x] Acceptance — login and registration are reachable when signed out, both tabs work when signed in, book routes accept typed IDs, and logout returns to auth.
 
 Commit `feat: implement protected navigation and bottom tabs`
+
+Phase 4 verification
+
+- TypeScript and ESLint passed. Expo exported Android and iOS JavaScript bundles with the Feather tab icon font.
+- Fresh Expo Router declarations required a book ID for `/book/[bookId]`. Both tabs use the same typed route helper and sample book ID to exercise navigation.
+- The Android emulator redirected a signed-out request for Book Details to Login. Register returned to Login through both the Android Back action and the in-app link.
+- The first signed-in Android check exposed a blank screen after login. The session entry now appears only while the session is being checked or needs a retry. The root guard selects the permitted navigator when the session changes.
+- An isolated Android test build used a controlled DummyJSON response after emulator connectivity failed. It verified sign-in to Home, the book ID on Details, Back to the originating tab from both paths, Back from Favourites to Home, and sign-out. Opening Favourites after sign-out returned to Login.
+- ADB did not have an authorized connection to the physical Android phone. The iOS bundle was verified, and iOS runtime testing remains unverified. Jest is scheduled for Phase 11.
 
 ## 5. Open Library API integration and Home screen
 

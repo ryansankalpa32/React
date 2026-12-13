@@ -13,6 +13,7 @@ function AppNavigator() {
   const status = useAppSelector((state) => state.auth.status);
   const canSignIn = status === 'signedOut' || status === 'signingIn';
   const canRead = status === 'signedIn' || status === 'signingOut';
+  const isCheckingSession = !canSignIn && !canRead;
 
   useEffect(() => {
     void dispatch(restoreSession());
@@ -20,13 +21,24 @@ function AppNavigator() {
 
   return (
     <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }}>
-      <Stack.Screen name="index" />
-      <Stack.Protected guard={canSignIn} redirectTo="index">
-        <Stack.Screen name="login" />
-        <Stack.Screen name="register" />
+      <Stack.Protected guard={isCheckingSession} redirectTo={canRead ? '(tabs)' : '(auth)'}>
+        <Stack.Screen name="index" />
       </Stack.Protected>
-      <Stack.Protected guard={canRead} redirectTo="index">
-        <Stack.Screen name="reading" />
+      <Stack.Protected guard={canSignIn} redirectTo={canRead ? '(tabs)' : 'index'}>
+        <Stack.Screen name="(auth)" />
+      </Stack.Protected>
+      <Stack.Protected guard={canRead} redirectTo={canSignIn ? '(auth)' : 'index'}>
+        <Stack.Screen name="(tabs)" />
+        <Stack.Screen
+          name="book/[bookId]"
+          options={{
+            headerShown: true,
+            title: 'Book details',
+            headerTintColor: colors.text,
+            headerStyle: { backgroundColor: colors.surface },
+            headerBackButtonDisplayMode: 'minimal',
+          }}
+        />
       </Stack.Protected>
     </Stack>
   );
