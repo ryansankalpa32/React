@@ -24,11 +24,17 @@ Phase 1 verification on 12 December 2026
 
 ## 2. Redux Toolkit and API foundation
 
-- [ ] Configure the store, typed hooks, Redux Provider, shared interfaces, and reusable API error handling.
-- [ ] Set up separate RTK Query services for DummyJSON and Open Library and register their reducers and middleware. Leave feature screens for later phases.
-- [ ] Acceptance — the app can access the connected store and both API services, hooks are typed, and TypeScript and ESLint pass.
+- [x] Configure the store, typed hooks, Redux Provider, shared interfaces, and reusable API error handling.
+- [x] Set up separate RTK Query services for DummyJSON and Open Library and register their reducers and middleware. Leave feature screens for later phases.
+- [x] Acceptance — the app can access the connected store and both API services, hooks are typed, and TypeScript and ESLint pass.
 
 Commit `feat: configure Redux Toolkit and RTK Query services`
+
+Phase 2 verification on 13 December 2026
+
+- `npm run typecheck` and `npm run lint` passed. Expo exported Android and iOS JavaScript bundles with the Redux provider in the root layout.
+- A local smoke check with controlled HTTP responses verified provider access, typed hook bindings, separate API caches, request origins, and rate-limit, authorization, response, network, and timeout errors.
+- Jest is scheduled for Phase 11. A device was unavailable for a repeat welcome-screen test, and live API requests begin when their feature endpoints are added.
 
 ## 3. Authentication and secure session management
 
