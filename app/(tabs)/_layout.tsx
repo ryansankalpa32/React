@@ -1,11 +1,27 @@
 import Feather from '@expo/vector-icons/Feather';
-import { Tabs } from 'expo-router';
+import { Tabs, useRouter } from 'expo-router';
+import { useEffect } from 'react';
 
-import { colors } from '@/theme/tokens';
+import { bookDetailsHref } from '@/features/books/bookRoutes';
+import { takePendingBook } from '@/features/books/pendingBook';
+import { useAppDispatch, useAppSelector } from '@/store/hooks';
+import { usePalette } from '@/theme/usePalette';
 
 export const unstable_settings = { anchor: 'reading' };
 
 export default function TabsLayout() {
+  const colors = usePalette();
+  const dispatch = useAppDispatch();
+  const router = useRouter();
+  const pendingId = useAppSelector((state) => state.pendingBook.id);
+  const signedIn = useAppSelector((state) => state.auth.status === 'signedIn');
+
+  useEffect(() => {
+    if (!signedIn || !pendingId) return;
+    const id = dispatch(takePendingBook());
+    if (id) router.push(bookDetailsHref(id));
+  }, [dispatch, pendingId, router, signedIn]);
+
   return (
     <Tabs
       backBehavior="initialRoute"
@@ -13,7 +29,7 @@ export default function TabsLayout() {
         headerShown: false,
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.secondaryText,
-        tabBarStyle: { backgroundColor: colors.surface, borderTopColor: colors.border },
+        tabBarStyle: { minHeight: 56, backgroundColor: colors.surface, borderTopColor: colors.border },
       }}
     >
       <Tabs.Screen

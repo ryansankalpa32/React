@@ -2,12 +2,11 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { Text } from 'react-native';
 
 import { ActionButton } from '@/components/ActionButton';
 import { useAppDispatch } from '@/store/hooks';
 
-import { AuthError, AuthField, AuthForm, AuthLink, authTextStyles } from './AuthForm';
+import { AuthError, AuthField, AuthForm, AuthLink, AuthNotice } from './AuthForm';
 import { loginSchema, type LoginValues } from './authSchemas';
 import { signIn } from './authSession';
 
@@ -32,9 +31,9 @@ export function LoginScreen() {
   return (
     <AuthForm title="Sign in to ReadList" description="Use an existing DummyJSON demo account.">
       {registered === 'true' && (
-        <Text accessibilityLiveRegion="polite" style={authTextStyles.notice}>
+        <AuthNotice>
           Demo registration completed. Sign in with an existing DummyJSON demo account.
-        </Text>
+        </AuthNotice>
       )}
       <AuthField label="Username" name="username" control={control} autoComplete="username" editable={!isSubmitting} />
       <AuthField

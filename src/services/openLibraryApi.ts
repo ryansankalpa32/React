@@ -1,5 +1,6 @@
 import { createApi } from '@reduxjs/toolkit/query/react';
 
+import { normalizeAuthor, normalizeWork, type BookDetails } from '../features/books/bookDetails';
 import { normalizeSearchResponse, type BookSummary } from '../features/books/bookSearch';
 import { createApiBaseQuery } from './apiBaseQuery';
 
@@ -28,7 +29,25 @@ export const openLibraryApi = createApi({
         return { data: books };
       },
     }),
+    getWork: build.query<BookDetails, string>({
+      keepUnusedDataFor: 300,
+      async queryFn(id, _api, _options, baseQuery) {
+        const result = await baseQuery(`/works/${id}.json`);
+        if (result.error) return { error: result.error };
+        const work = normalizeWork(result.data, id);
+        return work ? { data: work } : {
+          error: { kind: 'response', message: 'Open Library returned unreadable book details.' },
+        };
+      },
+    }),
+    getAuthor: build.query<string | null, string>({
+      keepUnusedDataFor: 900,
+      async queryFn(id, _api, _options, baseQuery) {
+        const result = await baseQuery(`/authors/${id}.json`);
+        return result.error ? { error: result.error } : { data: normalizeAuthor(result.data) ?? null };
+      },
+    }),
   }),
 });
 
-export const { useSearchBooksQuery } = openLibraryApi;
+export const { useSearchBooksQuery, useGetWorkQuery, useGetAuthorQuery } = openLibraryApi;

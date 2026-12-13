@@ -1,6 +1,7 @@
 import { ActivityIndicator, Pressable, StyleSheet, Text } from 'react-native';
 
-import { colors, radius, spacing, typography } from '../theme/tokens';
+import { radius, spacing, typography, type Palette } from '@/theme/tokens';
+import { useStyles } from '@/theme/usePalette';
 
 type ActionButtonProps = {
   label: string;
@@ -9,6 +10,7 @@ type ActionButtonProps = {
 };
 
 export function ActionButton({ label, onPress, busy = false }: ActionButtonProps) {
+  const { colors, styles } = useStyles(createStyles);
   return (
     <Pressable
       accessibilityLabel={label}
@@ -23,7 +25,7 @@ export function ActionButton({ label, onPress, busy = false }: ActionButtonProps
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: Palette) => StyleSheet.create({
   button: {
     minHeight: 48,
     alignItems: 'center',

@@ -13,11 +13,15 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { ActionButton } from '@/components/ActionButton';
+import { Feedback } from '@/components/Feedback';
 import { signOut } from '@/features/auth/authSession';
+import { FavouritesNotice } from '@/features/favourites/FavouritesNotice';
 import { useSearchBooksQuery } from '@/services/openLibraryApi';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
-import { colors, radius, spacing, typography } from '@/theme/tokens';
+import { radius, spacing, typography, type Palette } from '@/theme/tokens';
+import { ThemeToggle } from '@/theme/ThemeToggle';
+import { saveTheme } from '@/theme/themeStorage';
+import { useStyles } from '@/theme/usePalette';
 
 import { BookCard } from './BookCard';
 import { discoveryQuery, type BookSummary } from './bookSearch';
@@ -33,11 +37,13 @@ function bookKey(book: BookSummary) {
 }
 
 function BookSeparator() {
-  return <View style={styles.separator} />;
+  return <View style={listStyles.separator} />;
 }
 
 export function HomeScreen() {
+  const { colors, styles } = useStyles(createStyles);
   const auth = useAppSelector((state) => state.auth);
+  const themeSaveFailed = useAppSelector((state) => state.theme.saveFailed);
   const dispatch = useAppDispatch();
   const list = useRef<FlatList<BookSummary>>(null);
   const [draft, setDraft] = useState('');
@@ -81,28 +87,16 @@ export function HomeScreen() {
 
   let emptyContent: ReactNode;
   if (isFetching) {
-    emptyContent = (
-      <>
-        <ActivityIndicator color={colors.primary} />
-        <Text style={styles.description}>Loading books…</Text>
-      </>
-    );
+    emptyContent = <Feedback title="Loading books…" kind="loading" />;
   } else if (error) {
     emptyContent = (
-      <>
-        <Text style={styles.stateTitle}>Couldn’t load books</Text>
-        <Text style={styles.description}>
-          {'kind' in error ? error.message : 'Open Library could not be reached. Try again.'}
-        </Text>
-        <ActionButton label="Retry" onPress={() => void refetch()} />
-      </>
+      <Feedback title="Couldn’t load books" kind="error"
+        detail={'kind' in error ? error.message : 'Open Library could not be reached. Try again.'}
+        onRetry={() => void refetch()} />
     );
   } else {
     emptyContent = (
-      <>
-        <Text style={styles.stateTitle}>No books found</Text>
-        <Text style={styles.description}>{isDiscovering ? 'Try a book search.' : 'Try another title or author.'}</Text>
-      </>
+      <Feedback title="No books found" detail={isDiscovering ? 'Try a book search.' : 'Try another title or author.'} />
     );
   }
 
@@ -114,6 +108,7 @@ export function HomeScreen() {
             <Text accessibilityRole="header" style={styles.title}>ReadList</Text>
             <Text style={styles.description}>Welcome, {auth.user.firstName} {auth.user.lastName}.</Text>
           </View>
+          <ThemeToggle />
           <Pressable
             accessibilityRole="button"
             accessibilityLabel="Sign out"
@@ -128,6 +123,10 @@ export function HomeScreen() {
           </Pressable>
         </View>
         {signOutError && <Text accessibilityLiveRegion="polite" style={styles.error}>{signOutError}</Text>}
+        {themeSaveFailed && (
+          <Feedback title="Couldn’t save the theme" kind="error" onRetry={() => dispatch(saveTheme())} />
+        )}
+        <FavouritesNotice />
         <View style={styles.searchRow}>
           <View style={styles.searchField}>
             <TextInput
@@ -176,15 +175,16 @@ export function HomeScreen() {
         initialNumToRender={6}
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={styles.list}
-        ListEmptyComponent={<View accessibilityLiveRegion="polite" style={styles.state}>{emptyContent}</View>}
+        ListEmptyComponent={emptyContent}
       />
     </SafeAreaView>
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: Palette) => StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
-  header: { paddingHorizontal: spacing.lg, paddingVertical: spacing.md, gap: spacing.md },
+  header: { width: '100%', maxWidth: 720, alignSelf: 'center', paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.md, gap: spacing.md },
   accountRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   heading: { flex: 1 },
   title: { ...typography.title, color: colors.text },
@@ -213,8 +213,10 @@ const styles = StyleSheet.create({
   searchButton: { backgroundColor: colors.primary, borderRadius: radius.md },
   pressed: { opacity: 0.75 },
   sectionTitle: { color: colors.text, fontSize: 22, fontWeight: '700' },
-  list: { paddingHorizontal: spacing.lg, paddingBottom: spacing.lg },
+  list: { width: '100%', maxWidth: 720, alignSelf: 'center', paddingHorizontal: spacing.lg,
+    paddingBottom: spacing.lg },
+});
+
+const listStyles = StyleSheet.create({
   separator: { height: spacing.sm },
-  state: { backgroundColor: colors.surface, borderRadius: radius.md, padding: spacing.lg, gap: spacing.sm },
-  stateTitle: { ...typography.body, color: colors.text, fontWeight: '700' },
 });

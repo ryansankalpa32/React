@@ -3,6 +3,9 @@
     "name": "ReadList",
     "slug": "readlist",
     "version": "1.0.0",
+    "scheme": "readlist",
+    "android": { "package": "com.readlist.app" },
+    "ios": { "bundleIdentifier": "com.readlist.app" },
     "platforms": ["ios", "android"],
     "plugins": ["expo-router", "expo-secure-store"],
     "experiments": {

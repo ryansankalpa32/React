@@ -1,3 +1,4 @@
+import Feather from '@expo/vector-icons/Feather';
 import { Link, type Href } from 'expo-router';
 import type { ReactNode } from 'react';
 import {
@@ -14,16 +15,21 @@ import {
 import { useController, type FieldValues, type UseControllerProps } from 'react-hook-form';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { colors, radius, spacing, typography } from '@/theme/tokens';
+import { radius, spacing, typography, type Palette } from '@/theme/tokens';
+import { useStyles } from '@/theme/usePalette';
 
 type AuthFormProps = { title: string; description?: string; children: ReactNode };
 
 export function AuthForm({ title, description, children }: AuthFormProps) {
+  const { colors, styles } = useStyles(createStyles);
   return (
     <SafeAreaView style={styles.screen}>
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.screen}>
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
           <View style={styles.panel}>
+            <View style={styles.emblem} accessible={false}>
+              <Feather name="book-open" size={26} color={colors.primary} />
+            </View>
             <Text accessibilityRole="header" style={styles.title}>{title}</Text>
             {description && <Text style={styles.description}>{description}</Text>}
             {children}
@@ -39,6 +45,7 @@ type AuthFieldProps<T extends FieldValues> = Pick<UseControllerProps<T>, 'name' 
 } & Pick<TextInputProps, 'autoCapitalize' | 'autoComplete' | 'editable' | 'keyboardType' | 'secureTextEntry'>;
 
 export function AuthField<T extends FieldValues>({ label, name, control, ...inputProps }: AuthFieldProps<T>) {
+  const { styles } = useStyles(createStyles);
   const {
     field: { ref: inputRef, onBlur, onChange, value },
     fieldState: { invalid, error },
@@ -63,6 +70,7 @@ export function AuthField<T extends FieldValues>({ label, name, control, ...inpu
 }
 
 export function AuthError({ message }: { message?: string | null }) {
+  const { styles } = useStyles(createStyles);
   return message ? (
     <Text accessibilityLiveRegion="polite" style={styles.error}>{message}</Text>
   ) : null;
@@ -71,6 +79,7 @@ export function AuthError({ message }: { message?: string | null }) {
 type AuthLinkProps = { href: Href; label: string; disabled: boolean; dismissTo?: boolean };
 
 export function AuthLink({ href, label, disabled, dismissTo }: AuthLinkProps) {
+  const { styles } = useStyles(createStyles);
   return (
     <Link href={href} dismissTo={dismissTo} asChild>
       <Pressable accessibilityRole="link" accessibilityState={{ disabled }} disabled={disabled} style={styles.link}>
@@ -80,11 +89,12 @@ export function AuthLink({ href, label, disabled, dismissTo }: AuthLinkProps) {
   );
 }
 
-export const authTextStyles = StyleSheet.create({
-  notice: { ...typography.body, color: colors.primary },
-});
+export function AuthNotice({ children }: { children: ReactNode }) {
+  const { styles } = useStyles(createStyles);
+  return <Text accessibilityLiveRegion="polite" style={styles.notice}>{children}</Text>;
+}
 
-const styles = StyleSheet.create({
+const createStyles = (colors: Palette) => StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
   content: { flexGrow: 1, justifyContent: 'center', padding: spacing.lg },
   panel: {
@@ -97,6 +107,15 @@ const styles = StyleSheet.create({
     gap: spacing.md,
   },
   title: { ...typography.title, color: colors.text },
+  emblem: {
+    width: 52,
+    height: 52,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: colors.background,
+    borderRadius: radius.md,
+  },
+  notice: { ...typography.body, color: colors.primary },
   description: { ...typography.body, color: colors.secondaryText },
   field: { gap: spacing.sm },
   label: { color: colors.text, fontWeight: '600' },

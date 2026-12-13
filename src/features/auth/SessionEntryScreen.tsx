@@ -2,12 +2,13 @@ import { ActivityIndicator } from 'react-native';
 
 import { ActionButton } from '@/components/ActionButton';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
-import { colors } from '@/theme/tokens';
+import { usePalette } from '@/theme/usePalette';
 
 import { AuthForm } from './AuthForm';
 import { restoreSession } from './authSession';
 
 export function SessionEntryScreen() {
+  const colors = usePalette();
   const dispatch = useAppDispatch();
   const status = useAppSelector((state) => state.auth.status);
 

@@ -32,6 +32,16 @@
 - Suggestions implemented — request only the fields used by the cards, cache submitted searches, and use medium cover thumbnails with a fallback for missing images.
 - Correction made during verification — scope TypeScript and ESLint to ReadList’s source. The previous workspace-wide checks also picked up an independent nested clone.
 
+## Combined phase covering Phases 6–12
+
+- Tool used — OpenAI Codex.
+- Work assisted — implementing independently loaded book details, favourites, link sharing and routing, accessibility fixes, persistent themes, tests, and submission documents.
+- Suggestions implemented — normalize Open Library work IDs at the route and data boundaries, cap author lookups, keep favourites in separate keys for each account, and consume a pending link after sign-in.
+- Correction during verification — switched the logic-only tests to the Node preset supplied by Jest Expo. The default native preset loaded native runtime code and React Native package exports that the unit tests did not need.
+- Correction during verification — restricted the book URL parser to a single encoded or plain work ID and tested malformed inputs. Requests with extra segments or an edition ID now reach the invalid-link screen.
+- Correction during screenshot review — moved the card row styling inside the linked pressable. In the browser the link was dropping the function-based style on the outer pressable, which stacked card content vertically.
+- Review the difference between browser routing and delivery of a custom URL by the operating system. Use the manual checklist to verify the native share sheet, cold and warm links, native session restoration, and screen-reader focus.
+
 ## Student review
 
 **Student to complete.** Record any actual corrections you make to AI-generated work, the reason for each correction, and the checks you perform. Review the split between routes and features, the TypeScript alias, and the Expo startup and verification commands so you can explain them during the demonstration.

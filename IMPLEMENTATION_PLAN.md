@@ -86,63 +86,21 @@ Phase 5 verification
 - An isolated Android emulator build with controlled responses verified card metadata and missing metadata, selection and Back navigation, empty search, clearing search, rate-limit recovery on Retry, and sign-out.
 - Expo Go rendered the Discover books screen and search input on a physical Android phone. The USB connection dropped before a card tap could be confirmed there. Jest is scheduled for Phase 11.
 
-## 6. Book details screen
+## Combined delivery for Phases 6–12
 
-- [ ] Validate route IDs and fetch `/works/{workId}.json` independently. Render covers, titles, string or object descriptions, subjects, and author information with bounded requests.
-- [ ] Create reusable details components and handle loading, retry, errors, invalid IDs, and unavailable books.
-- [ ] Acceptance — a valid direct route displays details without visiting Home, invalid and unavailable books get feedback, and only the ID passes through navigation.
+The remaining milestones were implemented together at the student's request. The checks below record verification completed during this delivery.
 
-Commit `feat: implement independent book details screen`
+| Milestone | Delivered | Verification |
+| --- | --- | --- |
+| 6. Book details | Independent work request, bounded author lookup, cover and metadata, loading and error feedback | Live direct browser route after login and unit tests for API fields and IDs |
+| 7. Favourites | Shared controls, per-account keys, deduplication, restoration, and storage retry | Saved, restored, and removed a book in the browser. Unit tests cover account isolation and malformed stored data. |
+| 8. Share and deep link | Native share, validated custom links, one-time post-login navigation, and malformed-link handling | Verified link generation, native configuration, direct browser navigation, and browser clipboard. Pending native share sheet and OS delivery on cold and warm starts. |
+| 9. UI and accessibility | Common styling, safe areas, responsive content widths, icon labels, 48-unit targets, and request feedback | Checked the shared screens in a 412-pixel-wide browser viewport. Pending screen reader, device keyboard, and large-text testing. |
+| 10. Persistent dark mode | Device theme setting and shared app, navigation, and status bar colors | Changed mode in Chrome and confirmed it after reload. Pending native restart verification. |
+| 11. Tests and QA | Expo Jest suite and manual testing checklist | Nine tests, TypeScript, ESLint, and Android and iOS JavaScript exports passed. |
+| 12. Submission preparation | README, five browser screenshots, AI usage record, requirements audit, and a three-minute demo script | Student review remains for the key decisions and AI usage sections. Native demo recording depends on a development build. |
 
-## 7. Favourites and persistent storage
-
-- [ ] Add a Redux favourites slice, deduplicated toggles on Home and Details, and a Favourites tab with an empty state.
-- [ ] Persist and restore favourites with account-specific AsyncStorage keys. Handle invalid stored data and storage failures.
-- [ ] Acceptance — additions and removals stay synchronized across screens, duplicates are prevented, favourites survive restarts, and accounts remain isolated.
-
-Commit `feat: implement persistent favourites management`
-
-## 8. Share and deep linking
-
-- [ ] Configure `readlist://` and the dynamic book route, generate validated book links, and share the book title and link with React Native Share.
-- [ ] Support warm and cold starts, preserve the intended book through login, and handle malformed input without duplicate navigation or loops.
-- [ ] Document verification with an Expo development build. Obtain approval before cloud builds, large native tooling installs, or external account creation.
-- [ ] Acceptance — the native share dialog sends the correct ID, links work on warm and cold starts and after login, invalid links are handled, and device verification gaps are recorded.
-
-Commit `feat: implement book sharing and deep link navigation`
-
-## 9. UI/UX and responsiveness
-
-- [ ] Refine auth, Home, Details, and Favourites with a consistent book-oriented design, centralized tokens, Feather icons, and reusable buttons, inputs, and request states.
-- [ ] Check safe areas, keyboard handling, contrast, screen sizes, accessibility labels, and minimum targets of 44 pt on iOS and 48 dp on Android.
-- [ ] Acceptance — layouts and feedback states are consistent and usable across screen sizes with the existing UI stack.
-
-Commit `feat: improve application design and accessibility`
-
-## 10. Bonus feature — persistent dark mode
-
-- [ ] Begin after compulsory functionality is implemented. Add light and dark themes, a toggle, AsyncStorage persistence, and startup restoration.
-- [ ] Apply both themes to screens, reusable components, navigation, and status bar.
-- [ ] Acceptance — users can switch themes, the selection survives restarts, and both themes remain readable.
-
-Commit `feat: add persistent dark mode support`
-
-## 11. Testing and quality assurance
-
-- [ ] Configure Expo-compatible Jest and add at least three meaningful tests covering areas such as auth validation, favourites deduplication, ID normalization, linking, or response transformation.
-- [ ] Run all tests, type checking, and linting. Remove dead code and unused dependencies and review API errors, auth security, persistence, navigation, links, responsive layouts, and accessibility.
-- [ ] Acceptance — at least three meaningful tests pass, TypeScript and ESLint pass, compulsory features are implemented, and a manual checklist identifies any device-specific gaps.
-
-Commit `test: add meaningful tests and complete quality assurance`
-
-## 12. Documentation and submission preparation
-
-- [ ] Complete the README with assignment details, stack, features, setup, demo credentials guidance, API references, architecture, folders, state and storage, deep links, tests, limitations, five screenshot subjects, and at least three architectural decisions for student review and rewriting.
-- [ ] Complete the AI usage record with tools used, assistance and suggestions, actual corrections and reasons, and student verification areas. Leave student contributions blank until provided.
-- [ ] Write `DEMO_SCRIPT.md` for up to three minutes. Allocate about one minute to login, browsing, details, favourite persistence after restart, sharing, and links. Allocate about two minutes to architecture, navigation, Redux and API services, storage, tests, and linking.
-- [ ] Acceptance — audit every assignment requirement and ensure screenshots, verification, and contributions reflect work actually performed.
-
-Commit `docs: complete project documentation and submission preparation`
+The local offline Android development build stopped at the uncached Gradle Foojay resolver plugin. The existing emulator also reported insufficient disk space on its system drive. [Manual test checklist and results](MANUAL_TESTING.md)
 
 ## Technical risks
 

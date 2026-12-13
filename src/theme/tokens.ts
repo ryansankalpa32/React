@@ -1,4 +1,4 @@
-export const colors = {
+export const lightColors = {
   background: '#F4EFE6',
   surface: '#FFFCF6',
   text: '#243328',
@@ -8,6 +8,19 @@ export const colors = {
   border: '#858F85',
   error: '#9C2727',
 } as const;
+
+export type Palette = { [Key in keyof typeof lightColors]: string };
+
+export const darkColors: Palette = {
+  background: '#171E19',
+  surface: '#222D25',
+  text: '#F5F3E8',
+  secondaryText: '#C5CFC2',
+  primary: '#A8D3AC',
+  onPrimary: '#18271D',
+  border: '#798C7B',
+  error: '#FFB5AD',
+};
 
 export const spacing = {
   sm: 8,

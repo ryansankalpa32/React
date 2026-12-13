@@ -1,44 +1,95 @@
 # ReadList
 
-ReadList is an IN3210 Mobile Applications Development assignment for student index **234181P**. Its domain is Books & Reading. The planned app uses Open Library for book discovery and DummyJSON for authentication. Its mandatory twist is sharing books through links that open the corresponding details screen.
+ReadList is a Books & Reading app for the IN3210 Mobile Applications Development assignment, student index **234181P**. Its mandatory twist is sharing an Open Library book through a `readlist://` link that opens its Details screen, including after sign-in.
 
-ReadList supports demo sign-in and registration, restores saved sessions, and opens a protected Home tab with sign-out. Home shows fiction from Open Library and lets you submit a title or author search. Selecting a result opens the shared book route with its Open Library work ID. Favourites still includes the sample book link while saved books are being implemented.
+## Features
 
-## Quick start
+- Sign in with DummyJSON, try simulated registration, restore sessions, and sign out.
+- Browse fiction from Open Library or search by title or author. Details load independently and show the cover, description, authors, subjects, and publication year when available.
+- Add and remove favourites from Home, Details, or Favourites. Each account has its own list on the device.
+- Share a title and link using the native share sheet. ReadList preserves a valid book link through sign-in.
+- Switch between light and dark mode from Home. ReadList remembers the selected theme.
 
-Use Node.js 24 LTS (24.3 or later) and npm. [Expo SDK 58 requirements](https://expo.dev/changelog/sdk-58#tool-version-bumps)
+## Setup and run
+
+Use Node.js 24 LTS (24.3 or later) and npm. Android development builds require a configured Android SDK and JDK. Building for iOS requires macOS and Xcode. [Expo SDK 58 requirements](https://expo.dev/changelog/sdk-58#tool-version-bumps) · [Expo development builds](https://docs.expo.dev/develop/development-builds/create-a-build/)
 
 ```sh
 npm ci
-npm start
+npx expo run:android
 ```
 
-Open the project with an Expo Go client compatible with SDK 58, or press `a` for a configured Android emulator or `i` for a configured iOS Simulator on macOS. Testing the planned custom scheme will require an Expo development build.
+Use `npx expo run:ios` on macOS for the iOS equivalent. Once a development build is installed, use `npx expo start --dev-client` to start Metro and then open ReadList. For a preview with a compatible Expo Go client, use `npx expo start --go`.
+
+Sign in with the public account in **Login user and get tokens** in the DummyJSON documentation. Demo registration sends the supplied sample fields to DummyJSON and returns to sign-in. DummyJSON simulates registration, so use an existing demo account to sign in. [DummyJSON authentication](https://dummyjson.com/docs/auth) · [DummyJSON user creation](https://dummyjson.com/docs/users#users-add)
+
+## Architecture and storage
+
+ReadList uses Expo SDK 58, React Native, TypeScript, Expo Router, Redux Toolkit, RTK Query, React Hook Form, Zod, Expo SecureStore, AsyncStorage, Feather icons, ESLint, and Jest.
+
+| Path | Responsibility |
+| --- | --- |
+| `app/` | Expo Router entry, auth stack, protected Home and Favourites tabs, book routes, and native URL handling. |
+| `src/features/auth/` | Forms, schemas, signed-in profile, session restoration, and secure token storage. |
+| `src/features/books/` | Discovery, normalization, book details, share links, and pending book state. |
+| `src/features/favourites/` | Per-account Redux state and AsyncStorage persistence. |
+| `src/services/` | RTK Query services, separate API caches, and shared error mapping. |
+| `src/store/` | Store registration and typed Redux hooks. |
+| `src/theme/`, `src/components/` | Theme state, palette, shared controls, and feedback. |
+| `__tests__/` | Expo Jest tests for validation, transformations, navigation state, and preferences. |
+
+Redux stores a minimal signed-in profile, favourites, the current theme, and a pending book ID. The access and refresh tokens stay in Expo SecureStore on native builds. Startup validates the saved session and tries to refresh expired access tokens. Signing out removes the saved token pair. AsyncStorage keeps favourites under a separate key for each DummyJSON account ID and stores the device theme under its own key. [Expo SecureStore](https://docs.expo.dev/versions/v58.0.0/sdk/securestore/) · [AsyncStorage API](https://react-native-async-storage.github.io/async-storage/docs/api/)
+
+Home requests up to 24 works with the fields its cards use. Details requests the work by ID and looks up up to two author records when the work provides references instead of names. RTK Query caches search and work responses for five minutes and author records for fifteen minutes after their last subscriber leaves. [Open Library Search API](https://openlibrary.org/dev/docs/api/search) · [Open Library Books API](https://openlibrary.org/dev/docs/api/books) · [Open Library Covers API](https://openlibrary.org/dev/docs/api/covers)
+
+## Sharing and deep links
+
+The Share book button sends the title and a link such as `readlist://book/OL82563W`. The Expo Router native intent handler maps that URL to the book route. When a valid link arrives while signed out, ReadList keeps the work ID in memory and opens it once after a successful sign-in. Invalid book URLs display feedback and a Back button. [Expo Router native intents](https://docs.expo.dev/router/advanced/native-intent/)
+
+Use an installed ReadList development build and a running Metro server for these checks. Connect the development build to Metro before testing a process restart.
+
+```sh
+# Android — open while the app is running
+adb shell am start -W -a android.intent.action.VIEW -d "readlist://book/OL82563W" com.readlist.app
+# Android — stop the app and repeat the command for a cold start
+adb shell am force-stop com.readlist.app
+# iOS Simulator
+xcrun simctl openurl booted 'readlist://book/OL82563W'
+```
+
+Check the same link with a signed-in session and after signing out. Confirm that a second tap of the same link leaves one copy of that Details screen. Try `readlist://book/OL82563M` and `readlist://book/` to see the invalid-link state. Expo Go uses its own scheme, so use the development build to verify `readlist://`.
+
+## Checks and submission
 
 ```sh
 npm run typecheck
 npm run lint
+npm test
 ```
 
-Jest and the test script are scheduled for the testing phase.
+Use the [manual checklist](MANUAL_TESTING.md) for device verification and the [demo script](DEMO_SCRIPT.md) for the three-minute recording. Review the [AI usage record](AI_USAGE.md) before submission.
 
-## Demo authentication
+## Known limitations
 
-Sign in with the sample account in the **Login user and get tokens** section of the DummyJSON documentation. Demo registration sends sample details to DummyJSON and returns to sign-in. DummyJSON simulates registration, so sign-in still requires an existing demo account. [DummyJSON auth](https://dummyjson.com/docs/auth) · [DummyJSON user creation](https://dummyjson.com/docs/users#users-add)
+DummyJSON registration is simulated. Open Library may omit covers and metadata, throttle requests, or be temporarily unavailable. Favourites and the theme are stored on the device. Author lookup is capped at two records per work.
 
-ReadList keeps the signed-in profile in Redux and the access and refresh tokens in Expo SecureStore. Startup validates saved sessions and tries to refresh expired access tokens. Signing out removes the saved token pair. [Expo SecureStore](https://docs.expo.dev/versions/v58.0.0/sdk/securestore/)
+## Screenshots
 
-## Book discovery
+Captured from the localhost preview at a mobile viewport size.
 
-Each search requests up to 24 works and the fields used by the book cards. RTK Query reuses inactive search results for five minutes. Press **Search** or submit from the keyboard to search, and use **Clear search** to return to fiction discovery. Cards fall back to a book icon when a cover is missing or fails to load. [Open Library Search API](https://openlibrary.org/dev/docs/api/search) · [Open Library Covers API](https://openlibrary.org/dev/docs/api/covers)
+| Required view | Capture |
+| --- | --- |
+| Login | [Sign in to ReadList](docs/screenshots/login.png) |
+| Home | [Discover books and search](docs/screenshots/home.png) |
+| Details | [A live Open Library work](docs/screenshots/details.png) |
+| Favourites | [A saved book](docs/screenshots/favourites.png) |
+| Sharing twist | [Confirmation after copying the ReadList link](docs/screenshots/sharing.png) |
 
-## Project structure
+## Key decisions draft
 
-- `app/` holds the root session guard, the authentication stack, the Home and Favourites tab layout, and the dynamic book details route.
-- `src/features/` holds feature screens and will gain feature-specific logic as each phase adds it.
-- `src/services/` defines separate RTK Query services for DummyJSON and Open Library and handles common request errors.
-- `src/store/` holds the Redux store and typed hooks. Each service has its own reducer and cache in the store.
-- `src/theme/` holds shared colour, spacing, typography, and radius tokens.
-- `src/types/` holds types shared across features and services.
-- `IMPLEMENTATION_PLAN.md` tracks the milestones, acceptance criteria, and verification.
-- `AI_USAGE.md` records the assistance used during development.
+**Student to review and rewrite in your own words.**
+
+1. Details fetches by a normalized Open Library work ID. Search, Favourites, and external links can open the same route, and a recipient can load the work directly without a search cache.
+2. Redux keeps the current profile and preferences available to screens. SecureStore holds the native token pair, and per-account AsyncStorage keys make saved books available after a restart without mixing readers.
+3. Expo Router accepts the book link at the root. The screen waits for session restoration before choosing whether to load the work or remember its ID for after login. The signed-in layout consumes the ID once.
+4. The two RTK Query APIs cache data separately. Small search projections and bounded author lookups limit requests to Open Library.
