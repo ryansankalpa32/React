@@ -38,12 +38,20 @@ Phase 2 verification on 13 December 2026
 
 ## 3. Authentication and secure session management
 
-- [ ] Build login and registration with React Hook Form and Zod. Integrate `/auth/login`, `/users/add`, `/auth/me`, and `/auth/refresh` if renewal is needed.
-- [ ] Store tokens in SecureStore, avoid caching or exposing raw tokens in Redux or logs, restore valid sessions, handle expiry, and clear session data on logout.
-- [ ] Add loading and error states, explain simulated registration and redirect to login, greet users by name, and guard authenticated content.
-- [ ] Acceptance — valid credentials work, invalid credentials and forms show feedback, simulated registration works, valid sessions survive restarts, logout clears sessions, and protected screens require authentication.
+- [x] Build login and registration with React Hook Form and Zod. Integrate `/auth/login`, `/users/add`, `/auth/me`, and `/auth/refresh` if renewal is needed.
+- [x] Store tokens in SecureStore, avoid caching or exposing raw tokens in Redux or logs, restore valid sessions, handle expiry, and clear session data on logout.
+- [x] Add loading and error states, explain simulated registration and redirect to login, greet users by name, and guard authenticated content.
+- [x] Acceptance — valid credentials work, invalid credentials and forms show feedback, simulated registration works, valid sessions survive restarts, logout clears sessions, and protected screens require authentication.
 
 Commit `feat: implement authentication and secure session management`
+
+Phase 3 verification
+
+- `npm run typecheck` and `npm run lint` passed. Expo SDK dependency validation passed with local version data, and Expo exported Android and iOS JavaScript bundles.
+- Live DummyJSON checks passed for valid and invalid login, profile lookup, token refresh, and simulated registration.
+- Local smoke checks used controlled API and SecureStore responses to verify form validation, startup restore, expired and revoked credentials, storage and connection failures, logout, and exclusion of passwords and tokens from Redux actions and state.
+- The Android emulator showed both empty-form messages and redirected a signed-out request for the protected welcome route to sign-in.
+- The sign-in screen rendered on a physical Android phone in Expo Go over USB. The emulator surfaced a connection error when it tried DummyJSON. End-to-end login and session persistence on Android and iOS runtime remain unverified. Jest is scheduled for Phase 11.
 
 ## 4. Application navigation
 

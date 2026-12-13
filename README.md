@@ -2,7 +2,7 @@
 
 ReadList is an IN3210 Mobile Applications Development assignment for student index **234181P**. Its domain is Books & Reading. The planned app uses Open Library for book discovery and DummyJSON for authentication. Its mandatory twist is sharing books through links that open the corresponding details screen.
 
-The foundation includes a native Expo Router welcome screen, strict TypeScript, centralized theme tokens, and ESLint. The root layout provides the Redux Toolkit store to app screens.
+ReadList currently supports demo sign-in and registration, restores saved sessions, and shows a protected welcome screen with sign-out. The Expo Router root layout provides the Redux Toolkit store to app screens.
 
 ## Quick start
 
@@ -21,6 +21,12 @@ npm run lint
 ```
 
 Jest and the test script are scheduled for the testing phase.
+
+## Demo authentication
+
+Sign in with the sample account in the **Login user and get tokens** section of the DummyJSON documentation. Demo registration sends sample details to DummyJSON and returns to sign-in. DummyJSON simulates registration, so sign-in still requires an existing demo account. [DummyJSON auth](https://dummyjson.com/docs/auth) · [DummyJSON user creation](https://dummyjson.com/docs/users#users-add)
+
+ReadList keeps the signed-in profile in Redux and the access and refresh tokens in Expo SecureStore. Startup validates saved sessions and tries to refresh expired access tokens. Signing out removes the saved token pair. [Expo SecureStore](https://docs.expo.dev/versions/v58.0.0/sdk/securestore/)
 
 ## Project structure
 

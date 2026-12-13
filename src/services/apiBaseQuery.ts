@@ -2,7 +2,9 @@ import { fetchBaseQuery, type FetchBaseQueryError } from '@reduxjs/toolkit/query
 
 import type { ApiError } from '../types/api';
 
-function getHttpError(status: number): ApiError {
+export const apiTimeoutMs = 15_000;
+
+export function getHttpError(status: number): ApiError {
   switch (status) {
     case 401:
       return { kind: 'http', status, message: 'Sign in and try again.' };
@@ -44,7 +46,7 @@ function normalizeApiError(error: FetchBaseQueryError): ApiError {
 }
 
 export function createApiBaseQuery(baseUrl: string) {
-  const baseQuery = fetchBaseQuery({ baseUrl, timeout: 15_000 });
+  const baseQuery = fetchBaseQuery({ baseUrl, timeout: apiTimeoutMs });
 
   return async (...args: Parameters<typeof baseQuery>) => {
     const result = await baseQuery(...args);
