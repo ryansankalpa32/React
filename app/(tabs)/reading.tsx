@@ -1,1 +1,1 @@
-export { WelcomeScreen as default } from '@/features/welcome/WelcomeScreen';
+export { HomeScreen as default } from '@/features/books/HomeScreen';

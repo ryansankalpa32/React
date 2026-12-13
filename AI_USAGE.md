@@ -25,6 +25,13 @@
 - Suggestions implemented — put book details on the root stack so Back returns to the tab that opened it, and keep the existing Home URL during the navigation change.
 - Correction made during Android verification — limit the session entry to startup and retry states. This lets the protected navigator select the correct layout on sign-in and sign-out without a second navigation from the entry screen.
 
+## Phase 5
+
+- Tool used — OpenAI Codex.
+- Work assisted — integrating Open Library discovery and search, normalizing works, and building and checking the Home list and reusable book cards.
+- Suggestions implemented — request only the fields used by the cards, cache submitted searches, and use medium cover thumbnails with a fallback for missing images.
+- Correction made during verification — scope TypeScript and ESLint to ReadList’s source. The previous workspace-wide checks also picked up an independent nested clone.
+
 ## Student review
 
 **Student to complete.** Record any actual corrections you make to AI-generated work, the reason for each correction, and the checks you perform. Review the split between routes and features, the TypeScript alias, and the Expo startup and verification commands so you can explain them during the demonstration.

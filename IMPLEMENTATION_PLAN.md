@@ -72,11 +72,19 @@ Phase 4 verification
 
 ## 5. Open Library API integration and Home screen
 
-- [ ] Type and normalize `/search.json` results, work IDs, and optional metadata. Retrieve and cache books with RTK Query.
-- [ ] Build a FlatList and reusable cards for covers, titles, authors, and years. Support fallbacks, loading, error, retry, empty results, and rate limits. Add basic search if it fits after compulsory work.
-- [ ] Acceptance — real books display, missing metadata is handled, all request states work, and selection opens Details with the work ID.
+- [x] Type and normalize `/search.json` results, work IDs, and optional metadata. Retrieve and cache books with RTK Query.
+- [x] Build a FlatList and reusable cards for covers, titles, authors, and years. Support fallbacks, loading, error, retry, empty results, and rate limits. Add basic search if it fits after compulsory work.
+- [x] Acceptance — real books display, missing metadata is handled, all request states work, and selection opens Details with the work ID.
 
 Commit `feat: integrate Open Library API and book discovery screen`
+
+Phase 5 verification
+
+- The app’s RTK Query endpoint returned 24 normalized fiction works and live results for `harry potter`. A thumbnail from the fiction results returned a JPEG from Open Library.
+- Controlled checks verified work ID normalization, duplicate removal, optional metadata, malformed responses, search caching, loading, empty results, HTTP 429 handling, retry, and cards that navigate with only a book ID.
+- TypeScript and ESLint passed after scoping both checks to the main ReadList source. The previous workspace-wide checks picked up the separate nested clone. Android and iOS JavaScript bundle exports passed.
+- An isolated Android emulator build with controlled responses verified card metadata and missing metadata, selection and Back navigation, empty search, clearing search, rate-limit recovery on Retry, and sign-out.
+- Expo Go rendered the Discover books screen and search input on a physical Android phone. The USB connection dropped before a card tap could be confirmed there. Jest is scheduled for Phase 11.
 
 ## 6. Book details screen
 
